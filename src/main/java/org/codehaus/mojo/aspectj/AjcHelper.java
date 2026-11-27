@@ -89,10 +89,8 @@ public class AjcHelper {
         Set<Artifact> classPathElements = Collections.synchronizedSet(
                 // LinkedHashSet preserves order by insertion for iteration
                 new LinkedHashSet<>());
-        Set<Artifact> dependencyArtifacts = project.getDependencyArtifacts();
         // Set.addAll only adds if absent, so we want to add the project artifacts first
         classPathElements.addAll(project.getArtifacts());
-        classPathElements.addAll(dependencyArtifacts == null ? Collections.emptySet() : dependencyArtifacts);
         classPathElements.addAll(pluginArtifacts == null ? Collections.emptySet() : pluginArtifacts);
 
         for (Artifact classPathElement : classPathElements) {
