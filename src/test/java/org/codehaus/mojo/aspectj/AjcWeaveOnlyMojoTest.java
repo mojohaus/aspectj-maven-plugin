@@ -1,5 +1,8 @@
 package org.codehaus.mojo.aspectj;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.codehaus.plexus.util.ReflectionUtils;
 import org.junit.jupiter.api.Test;
 
@@ -159,7 +162,7 @@ class AjcWeaveOnlyMojoTest extends CompilerMojoTestBase {
         ajcMojo.aspectLibraries[0] = aspectLibrary;
 
         // Add the aspect library to project artifacts
-        java.util.Set artifacts = new java.util.HashSet();
+        Set artifacts = new HashSet();
         artifacts.add(new MockArtifact("com.example.aspect", "validation-aspect"));
         ajcMojo.project.setArtifacts(artifacts);
 
