@@ -38,6 +38,7 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.file.Files;
 import java.util.Date;
 import java.util.Objects;
 import java.util.Set;
@@ -187,7 +188,7 @@ public class EclipseAjcMojo extends AbstractAjcMojo {
             throw new MojoExecutionException("Can't parse .project file", ex);
 
         } catch (Exception ex) {
-            throw new MojoExecutionException("Can't merge .project file", ex);
+            throw new MojoExecutionException("Can't merge .project file " + file + ": " + ex.getMessage(), ex);
         }
     }
 
@@ -265,12 +266,12 @@ public class EclipseAjcMojo extends AbstractAjcMojo {
      * @param document
      * @param file
      * @throws TransformerException
-     * @throws FileNotFoundException
+     * @throws IOException
      */
-    private void writeDocument(Document document, File file) throws TransformerException, FileNotFoundException {
+    private void writeDocument(Document document, File file) throws TransformerException, IOException {
         document.normalize();
         DOMSource source = new DOMSource(document);
-        StreamResult result = new StreamResult(new FileOutputStream(file));
+        StreamResult result = new StreamResult(Files.newOutputStream(file.toPath()));
         Transformer transformer = TransformerFactory.newInstance().newTransformer();
         transformer.setOutputProperty(OutputKeys.INDENT, "yes");
         transformer.transform(source, result);
