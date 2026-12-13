@@ -44,7 +44,7 @@ public class ATestAzpect
         System.out.println("Trace");
     }
 
-    @Before ("execution (* ATestCase.testCp(..))")
+    @Before ("execution (* org.codehaus.mojo.aspectj.ATestCase.testCp(..))")
     public void traceInTestCase()
     {
         System.out.println("Trace");
