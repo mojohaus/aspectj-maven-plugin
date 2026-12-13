@@ -24,6 +24,7 @@ package org.codehaus.mojo.aspectj;
  * SOFTWARE.
  */
 import java.io.File;
+import java.nio.file.Files;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -36,9 +37,12 @@ import org.apache.maven.model.Model;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.util.ReflectionUtils;
+import org.codehaus.plexus.util.Scanner;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -478,6 +482,36 @@ class AbstractAjcCompilerTest {
         for (Object option : ajcCompMojo.ajcOptions) {
             assertFalse(option.toString().startsWith("-Xset"), String.valueOf(ajcCompMojo.ajcOptions));
         }
+    }
+
+    @Test
+    void xlintAddsTheLevel() throws Exception {
+        ajcCompMojo.setXlint("ignore");
+        ajcCompMojo.assembleArguments();
+
+        assertTrue(ajcCompMojo.ajcOptions.contains("-Xlint:ignore"), String.valueOf(ajcCompMojo.ajcOptions));
+    }
+
+    @Test
+    void xhasMemberAddsTheFlag() throws Exception {
+        ajcCompMojo.setXhasMember(true);
+        ajcCompMojo.assembleArguments();
+
+        assertTrue(ajcCompMojo.ajcOptions.contains("-XhasMember"), String.valueOf(ajcCompMojo.ajcOptions));
+    }
+
+    @Test
+    void sourcesWithABasedirEndTheArguments(@TempDir File basedir) throws Exception {
+        File clazz = new File(basedir, "foo/Clazz.java");
+        Files.createDirectories(clazz.getParentFile().toPath());
+        Files.write(clazz.toPath(), "package foo; public class Clazz {}".getBytes());
+        Source source = new Source();
+        source.setBasedir(basedir);
+        ReflectionUtils.setVariableValueInObject(ajcCompMojo, "testSources", new Scanner[] {source});
+        ajcCompMojo.assembleArguments();
+
+        List<String> options = ajcCompMojo.ajcOptions;
+        assertEquals(clazz.getCanonicalPath(), options.get(options.size() - 1), String.valueOf(options));
     }
 
     private static File getTestFile(String path) {
