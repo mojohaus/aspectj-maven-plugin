@@ -153,11 +153,6 @@
       <artifactId>aspectjtools</artifactId>
       <version>${aspectjVersion}</version>
     </dependency>
-    <dependency>
-      <groupId>commons-collections</groupId>
-      <artifactId>commons-collections</artifactId>
-      <version>3.2.2</version>
-    </dependency>
     <!--
         This is required to make the ajdoc tool work properly.
         When generating the AspectJ site documentation, the following debug statement is emitted onto the log:
