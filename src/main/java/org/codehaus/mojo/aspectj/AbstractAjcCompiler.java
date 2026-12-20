@@ -34,7 +34,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-import org.apache.commons.collections.CollectionUtils;
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.DependencyResolutionRequiredException;
 import org.apache.maven.artifact.handler.ArtifactHandler;
@@ -690,7 +689,7 @@ public abstract class AbstractAjcCompiler extends AbstractAjcMojo {
             getLog().info("weaveOnly mode: skipping source file compilation, only weaving class files");
         }
 
-        if (CollectionUtils.isNotEmpty(additionalCompilerArgs)) {
+        if (additionalCompilerArgs != null) {
             ajcOptions.addAll(additionalCompilerArgs);
         }
     }
