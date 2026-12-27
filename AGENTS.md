@@ -1,8 +1,5 @@
 # Agent guide for aspectj-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 This is a single-module Maven plugin. The goals are `compile` (`AjcCompileMojo`), `test-compile`
@@ -31,6 +28,9 @@ compile goals share `AbstractAjcCompiler`, which assembles the `ajc` arguments.
   changes the plugin's configuration API.
 
 ## Unit tests
+
+For weaving changes, report the JDK and AspectJ versions and check that the advice runs on the
+intended join point.
 
 - They live in `src/test/java`. The mojos are created with `new` and configured through their
   fields or by reflection; there is no Maven project built from a POM.
@@ -74,8 +74,7 @@ compile goals share `AbstractAjcCompiler`, which assembles the `ajc` arguments.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A new goal, parameter or default: the mojo Javadoc, which becomes the goal page, and the goal
   list in `src/site/markdown/index.md`.
@@ -84,10 +83,9 @@ same pull request. A refactor with no visible effect needs none.
   the usage page write `<version><!-- latest release --></version>`, and leave the version out of
   other snippets.
 - A new `ajc` option: the matching page under `src/site/markdown/ajc_reference`.
-- A page added, removed or renamed: the menu in `src/site/site.xml`. Never rename a published
-  page; its URL is linked from elsewhere.
-- The Maven or Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Update the menu in `src/site/site.xml` when pages change. Preserve published URLs.
+- Keep requirements, build and release steps in `README.md`.
+- Record new conventions, gates and fixtures here.
 
 Check the result with `mvn site` and open `target/site/index.html`.
 
