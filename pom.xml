@@ -92,7 +92,7 @@
     <aspectjVersion>1.9.7</aspectjVersion>
     <mavenVersion>3.9.16</mavenVersion>
     <minimalMavenBuildVersion>3.9.0</minimalMavenBuildVersion>
-    <doxiaSitetoolsVersion>2.2.0</doxiaSitetoolsVersion>
+    <doxiaSitetoolsVersion>2.2.1</doxiaSitetoolsVersion>
     <!-- aspectJ &gt; 1.8.13 is JDK 1.8 minimum -->
     <project.build.outputTimestamp>2026-12-06T01:17:44Z</project.build.outputTimestamp>
     <!-- work around until it is correctly fixed at top parent -->
